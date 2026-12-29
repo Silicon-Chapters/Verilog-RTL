@@ -1,0 +1,32 @@
+design: logic_gates
+top: logic_gates
+tb_top: logic_gates_tb
+design_type: combinational
+
+rtl_filelist: filelists/rtl.f
+tb_filelist: filelists/tb.f
+
+technology: nangate45
+constraints: constraints/logic_gates.sdc
+
+simulation_pass_marker: TEST PASSED
+
+clocks: []
+resets: []
+
+checks:
+  lint: true
+  simulation: true
+  regression: true
+  synthesis: true
+  sta: true
+  lec: true
+  formal: false
+  cdc: false
+  rdc: false
+  gls: true
+  dft: false
+  atpg: false
+  low_power: false
+  power: true
+  physical_design: false
