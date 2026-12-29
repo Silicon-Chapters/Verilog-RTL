@@ -1,0 +1,85 @@
+digraph Microarchitecture {
+
+    graph [
+        rankdir=LR,
+        bgcolor="#F8FAFC",
+        pad=0.5,
+        nodesep=0.32,
+        ranksep=1.1,
+        fontname="Helvetica",
+        fontsize=20,
+        label="BASIC LOGIC GATES — MICROARCHITECTURE",
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Helvetica",
+        fontsize=13,
+        penwidth=1.5,
+        margin="0.20,0.12"
+    ];
+
+    edge [
+        penwidth=1.4,
+        arrowsize=0.7
+    ];
+
+    a [label="INPUT A",
+       fillcolor="#DBEAFE",color="#2563EB"];
+
+    b [label="INPUT B",
+       fillcolor="#EDE9FE",color="#7C3AED"];
+
+    subgraph cluster_logic {
+
+        label="Combinational Functions";
+        color="#94A3B8";
+        style="rounded,filled";
+        fillcolor="#FFFFFF";
+        fontsize=14;
+
+        node [
+            fillcolor="#E0F2FE",
+            color="#0284C7",
+            width=1.5
+        ];
+
+        G1 [label="AND"];
+        G2 [label="OR"];
+        G3 [label="NOT"];
+        G4 [label="NAND"];
+        G5 [label="NOR"];
+        G6 [label="XOR"];
+        G7 [label="XNOR"];
+
+        {rank=same; G1; G2; G3; G4; G5; G6; G7;}
+    }
+
+    node [
+        fillcolor="#D1FAE5",
+        color="#059669"
+    ];
+
+    O1 [label="y_and"];
+    O2 [label="y_or"];
+    O3 [label="y_not"];
+    O4 [label="y_nand"];
+    O5 [label="y_nor"];
+    O6 [label="y_xor"];
+    O7 [label="y_xnor"];
+
+    {rank=same; a; b;}
+
+    a -> {G1 G2 G3 G4 G5 G6 G7} [color="#2563EB"];
+    b -> {G1 G2 G4 G5 G6 G7} [color="#7C3AED"];
+
+    G1 -> O1 [color="#059669"];
+    G2 -> O2 [color="#059669"];
+    G3 -> O3 [color="#059669"];
+    G4 -> O4 [color="#059669"];
+    G5 -> O5 [color="#059669"];
+    G6 -> O6 [color="#059669"];
+    G7 -> O7 [color="#059669"];
+}

@@ -1,0 +1,72 @@
+digraph LogicGates {
+
+    graph [
+        rankdir=LR,
+        bgcolor="#F8FAFC",
+        pad=0.5,
+        nodesep=0.25,
+        ranksep=1.15,
+        fontname="Helvetica",
+        fontsize=20,
+        label="BASIC LOGIC GATES — BLOCK DIAGRAM",
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Helvetica",
+        fontsize=13,
+        penwidth=1.5,
+        margin="0.20,0.12"
+    ];
+
+    edge [
+        color="#475569",
+        penwidth=1.5,
+        arrowsize=0.8
+    ];
+
+    a [label="a [1 bit]",
+       fillcolor="#DBEAFE",color="#2563EB"];
+
+    b [label="b [1 bit]",
+       fillcolor="#DBEAFE",color="#2563EB"];
+
+    DUT [
+        label="basic_logic_gates\n\nCombinational RTL\n\n2 Inputs  |  7 Outputs\n\nNo Clock  |  No Reset",
+        fillcolor="#172554",
+        fontcolor="#FFFFFF",
+        color="#1E3A8A",
+        fontsize=16,
+        width=3.3,
+        height=3.3
+    ];
+
+    node [
+        fillcolor="#D1FAE5",
+        color="#059669"
+    ];
+
+    y_and  [label="y_and"];
+    y_or   [label="y_or"];
+    y_not  [label="y_not"];
+    y_nand [label="y_nand"];
+    y_nor  [label="y_nor"];
+    y_xor  [label="y_xor"];
+    y_xnor [label="y_xnor"];
+
+    {rank=same; a; b;}
+    {rank=same; y_and; y_or; y_not; y_nand; y_nor; y_xor; y_xnor;}
+
+    a -> DUT;
+    b -> DUT;
+
+    DUT -> y_and;
+    DUT -> y_or;
+    DUT -> y_not;
+    DUT -> y_nand;
+    DUT -> y_nor;
+    DUT -> y_xor;
+    DUT -> y_xnor;
+}
