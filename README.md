@@ -11,16 +11,34 @@ This is where I keep the designs I write and the tests I use to question them. E
 
 [Designs](#design-catalog) · [Start here](#first-run) · [New design](#create-a-design) · [Files](#inside-a-design) · [Commands](#check-reference) · [Reports](#read-a-run) · [Debug](#troubleshooting)
 
+## TCSH quick reference
+
+With your aliases loaded, run `newdesign` once for a new block. Then enter its folder (for example, `cd practice/fifo` from the repository root). The dot in the commands below means **the current design directory**.
+
+| Activity | Command |
+| --- | --- |
+| Create design | `newdesign practice/fifo --sv --sequential` |
+| Edit RTL | `gvim rtl/*.v` |
+| Lint | `lint .` |
+| Simulation | `sim .` |
+| Waveform | `wave .` |
+| RTL schematic | `rtlview .` |
+| Synthesis | `synth .` |
+| Generic schematic | `synthview .` |
+| Mapped schematic | `mapview .` |
+| Timing analysis | `sta_run .` |
+| Equivalence | `lec .` |
+| Gate-level simulation | `gls .` |
+| Power estimation | `power .` |
+| Complete configured QC | `qc .` |
+
+For the SystemVerilog FIFO above, use `gvim rtl/*.sv`. Run `sim .` before opening a waveform and `synth .` before viewing generic or mapped schematics. If Ristretto is unavailable, use `rtlview . --vscode` to open the SVG in VS Code.
+
 ## Design catalog
 
 <!-- catalog:start -->
 
-**2 design folders** · Enabled counts are configuration, not pass rates.
-
-| Design | Top module | Language | Type | Enabled | Open |
-|:--|:--|:--|:--|--:|:--|
-| [`examples_logic_gates`](./examples_logic_gates/) | `logic_gates` | Verilog | combinational | 8/15 | [RTL](./examples_logic_gates/rtl) · [TB](./examples_logic_gates/tb) · [Spec](./examples_logic_gates/docs/specification.md) · [Config](./examples_logic_gates/config/design.yaml) |
-| [`practice/basic_logic_gates`](./practice/basic_logic_gates/) | `basic_logic_gates` | Verilog | combinational | 15/15 | [RTL](./practice/basic_logic_gates/rtl) · [TB](./practice/basic_logic_gates/tb) · [Spec](./practice/basic_logic_gates/docs/specification.md) · [Config](./practice/basic_logic_gates/config/design.yaml) |
+Run `python3 scripts/update_readme.py` to discover designs.
 
 <!-- catalog:end -->
 
