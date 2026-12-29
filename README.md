@@ -38,7 +38,12 @@ For the SystemVerilog FIFO above, use `gvim rtl/*.sv`. Run `sim .` before openin
 
 <!-- catalog:start -->
 
-Run `python3 scripts/update_readme.py` to discover designs.
+**2 design folders** · Enabled counts are configuration, not pass rates.
+
+| Design | Top module | Language | Type | Enabled | Open |
+|:--|:--|:--|:--|--:|:--|
+| [`examples_logic_gates`](./examples_logic_gates/) | `logic_gates` | Verilog | combinational | 8/15 | [RTL](./examples_logic_gates/rtl) · [TB](./examples_logic_gates/tb) · [Spec](./examples_logic_gates/docs/specification.md) · [Config](./examples_logic_gates/config/design.yaml) |
+| [`practice/basic_logic_gates`](./practice/basic_logic_gates/) | `basic_logic_gates` | Verilog | combinational | 15/15 | [RTL](./practice/basic_logic_gates/rtl) · [TB](./practice/basic_logic_gates/tb) · [Spec](./practice/basic_logic_gates/docs/specification.md) · [Config](./practice/basic_logic_gates/config/design.yaml) |
 
 <!-- catalog:end -->
 

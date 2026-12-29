@@ -11,7 +11,7 @@ tb_filelist: filelists/tb.f
 technology: nangate45
 constraints: constraints/basic_logic_gates.sdc
 
-simulation_pass_marker: TEST PASSED
+simulation_pass_marker: "STATUS OF THE TEST: PASS"
 
 clocks: []
 resets: []

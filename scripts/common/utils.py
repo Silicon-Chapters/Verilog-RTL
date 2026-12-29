@@ -18,14 +18,55 @@ class NotConfigured(Exception):
 class Context:
 
     def __init__(self, design):
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", design):
-            raise ValueError("Invalid design name")
 
-        self.design = design
-        self.base = (ROOT / design).resolve()
+        relative = Path(design)
 
-        if self.base.parent != ROOT:
-            raise ValueError("Invalid design directory")
+        # Support execution from inside a design directory
+        if relative == Path("."):
+            current = Path.cwd().resolve()
+
+            if not current.is_relative_to(ROOT):
+                raise ValueError("Outside repository")
+
+            relative = current.relative_to(ROOT)
+
+        # Validate repository-relative paths
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Invalid design path")
+
+        if not relative.parts:
+            raise ValueError("Specify a design directory")
+
+        if relative.parts[0] == "scripts":
+            raise ValueError("Scripts directory is not a design")
+
+        current = ROOT
+
+        for part in relative.parts:
+
+            if not re.fullmatch(r"[A-Za-z0-9_]+", part):
+                raise ValueError(f"Invalid directory name: {part}")
+
+            current = current / part
+
+            if current.is_symlink():
+                raise ValueError(f"Symlink not permitted: {current}")
+
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", relative.name):
+            raise ValueError("Invalid design module name")
+
+        self.base = current.resolve()
+
+        if not self.base.is_relative_to(ROOT):
+            raise ValueError("Design outside repository")
+
+        if not self.base.is_dir():
+            raise FileNotFoundError(f"Design not found: {self.base}")
+
+        self.design = relative.as_posix()
+        self.design_name = relative.name
+
+        design = self.design
 
         cfg = self.base / "config/design.yaml"
 
