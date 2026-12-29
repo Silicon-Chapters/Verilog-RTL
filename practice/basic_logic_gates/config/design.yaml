@@ -1,0 +1,36 @@
+design: basic_logic_gates
+top: basic_logic_gates
+tb_top: basic_logic_gates_tb
+
+language: Verilog
+design_type: combinational
+
+rtl_filelist: filelists/rtl.f
+tb_filelist: filelists/tb.f
+
+technology: nangate45
+constraints: constraints/basic_logic_gates.sdc
+
+simulation_pass_marker: TEST PASSED
+
+clocks: []
+resets: []
+
+checks:
+  lint: true
+  simulation: true
+  regression: true
+  synthesis: true
+  sta: true
+  lec: true
+  formal: true
+  cdc: true
+  rdc: true
+  gls: true
+  dft: true
+  atpg: true
+  low_power: true
+  power: true
+  physical_design: true
+
+flows: {}
